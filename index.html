@@ -1072,13 +1072,14 @@ let tt=0;if(TESTOK)document.querySelector('.ttl').addEventListener('click',()=>{
 if(TESTOK&&location.hash.includes('test'))testPanel();
 function testPanel(){
  const d=document.createElement('div');d.id='dbg';
- d.innerHTML='<b>Mode test</b>'+[['Avancer de 1 h','Les jauges baissent'],['Avancer de 6 h','Elle boude ou a faim'],['Avancer de 13 h','Retour de balade à moto'],['Ajouter un jour de soin','2 jours = 1 cosplay'],['Record moto 2000 pts','Débloque 4 cosplays'],['Tout remettre à zéro','Efface la partie'],['Fermer','Cache ce panneau']].map(([t,h],i)=>`<button data-i="${i}">${t}<small>${h}</small></button>`).join('');
+ d.innerHTML='<b>Mode test</b>'+[['Avancer de 1 h','Les jauges baissent'],['Avancer de 6 h','Elle boude ou a faim'],['Avancer de 13 h','Retour de balade à moto'],['Ajouter un jour de soin','2 jours = 1 cosplay'],['Record moto 2000 pts','Débloque 4 cosplays'],['Tout remettre à zéro','Efface la partie'],['Fermer','Cache ce panneau'],['Tout débloquer','Les 11 tenues, sans surprise']].map(([t,h],i)=>`<button data-i="${i}">${t}<small>${h}</small></button>`).join('');
  $('dev').appendChild(d);
  d.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const i=+bt.dataset.i;if(i===6){d.remove();tt=0;return;}
   if(i<3){G.off+=[1,6,13][i]*H;save();boot();}
   if(i===3){G.off+=24*H;const dd=day(NOW());G.days[dd]=3;G.last=NOW();checkUnlocks();save();boot();}
   if(i===4){G.best=2000;checkUnlocks();save();showNews();}
   if(i===5){localStorage.removeItem(KEY);location.reload();}
+  if(i===7){G.unl=ALL.slice();G.fresh=[];G.news=[];save();badge();toast('Toutes les tenues sont débloquées');}
  });
 }
 
