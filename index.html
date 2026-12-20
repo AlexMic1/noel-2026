@@ -1005,8 +1005,10 @@ setTimeout(function q(){if(!busy&&!G.sleep&&!openM)say(quote());setTimeout(q,45e
 (async function blink(){for(;;){await wait(2600+Math.random()*2400);if(!busy&&!G.sick&&!G.sleep){draw({eyes:'closed'});await wait(140);if(!busy)draw();}}})();
 (async function zz2(){for(;;){await wait(1600);if(G.sleep&&!busy)fx(zz(22),190,190,'float','--dx:24px;animation-duration:1.8s');}})();
 // ---------- mode test (#test) ----------
-let tt=0;document.querySelector('.ttl').addEventListener('click',()=>{if(++tt===5&&!$('dbg'))testPanel();});
-if(location.hash.includes('test'))testPanel();
+// mode test : jamais sur la version en ligne (github.io)
+const TESTOK=!/github\.io$/.test(location.hostname);
+let tt=0;if(TESTOK)document.querySelector('.ttl').addEventListener('click',()=>{if(++tt===5&&!$('dbg'))testPanel();});
+if(TESTOK&&location.hash.includes('test'))testPanel();
 function testPanel(){
  const d=document.createElement('div');d.id='dbg';
  d.innerHTML='<b>Mode test</b>'+[['Avancer de 1 h','Les jauges baissent'],['Avancer de 6 h','Elle boude ou a faim'],['Avancer de 13 h','Retour de balade à moto'],['Ajouter un jour de soin','2 jours = 1 cosplay'],['Record moto 2000 pts','Débloque 4 cosplays'],['Tout remettre à zéro','Efface la partie'],['Fermer','Cache ce panneau']].map(([t,h],i)=>`<button data-i="${i}">${t}<small>${h}</small></button>`).join('');
