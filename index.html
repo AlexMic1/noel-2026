@@ -390,26 +390,85 @@ const CARE=['bleach','naruto','zelda','mushu'];
 const MOTO_REC=[['captain',1500],['akatsuki',3000],['hokage',5000],['onepiece',6000]];
 const ALL=['base','xmas','moto','bleach','captain','naruto','akatsuki','hokage','zelda','mushu','onepiece'];
 const NAMES={base:'Ariane au quotidien',xmas:'Pull de Noël',moto:'Ariane Rider',bleach:'Shinigami',captain:'Capitaine du Goteï 13',naruto:'Naruto',akatsuki:'Akatsuki',hokage:'Hokage',zelda:'Link',mushu:'Mushu',onepiece:'Luffy'};
-const UNIV={bleach:'Bleach',captain:'Bleach',naruto:'Naruto',akatsuki:'Naruto',hokage:'Naruto',zelda:'Zelda',mushu:'Mulan',onepiece:'One Piece'};
-// Répliques provisoires : base écrite par Claude "dans l'esprit de", à compléter avec celles d'Alex.
+// Répliques : générales (toutes tenues) + répliques d'Alex par tenue (seulement quand la tenue est portée).
 const QUOTES=[
- ["On n'est pas venus ici déguisés en feuilles de choux pour se faire bouffer le cul par des lapins !",'elle'],
- ["J'ai faim. Ce n'est pas une question, c'est un constat.",'gen'],
- ["Un petit tour en moto ? Juste un petit.",'gen'],
- ["Mets du rock, on discutera après.",'gen'],
- ["Le vin nature, c'est la base. Le reste, c'est du jus de mal de crâne.",'gen'],
- ["Truffade ou rien.",'gen'],
- ["Je suis en mode économie d'énergie. Ne me demande rien.",'gen'],
- ["Ma lame est prête. Mon estomac aussi.",'Bleach'],
- ["Un capitaine ne recule jamais. Sauf devant une côte de bœuf trop cuite.",'Bleach'],
- ["Je ne renonce jamais... sauf au régime.",'Naruto'],
- ["Mon nindo : un ramen par jour, minimum.",'Naruto'],
- ["C'est dangereux d'y aller seule. Prends un burger.",'Zelda'],
- ["Hyaaa ! Bon, j'ai faim maintenant.",'Zelda'],
- ["Je suis un dragon. Un vrai. En pyjama, d'accord.",'Mulan'],
- ["Je serai la reine de la tartiflette !",'One Piece'],
- ["Un trésor ? Oui : le gâteau au yaourt.",'One Piece']
+ "On n'est pas venus ici déguisés en feuilles de choux pour se faire bouffer le cul par des lapins !",
+ "J'ai faim. Ce n'est pas une question, c'est un constat.",
+ "Un petit tour en moto ? Juste un petit.",
+ "Mets du rock, on discutera après.",
+ "Le vin nature, c'est la base. Le reste, c'est du jus de mal de crâne.",
+ "Truffade ou rien.",
+ "Je suis en mode économie d'énergie. Ne me demande rien.",
+ "Un plat sans fromage, c'est un plat qui a abandonné.",
+ "La tartiflette, c'est de la salade. Il y a des oignons dedans.",
+ "Mon cardio ? Je cours après les apéros.",
+ "Je fais du sport. Là, maintenant, dans ma tête.",
+ "Quatre roues déplacent le corps. Deux roues déplacent l'âme.",
+ "Le casque, c'est obligatoire. La casquette aussi, c'est mon style.",
+ "Le Puy de Dôme, je le monte avant le petit-déj.",
+ "Si c'est trop fort, c'est que t'es trop vieux.",
+ "Un film sans pop-corn, c'est juste des images qui bougent.",
+ "On se refait une saga entière ce soir ? Tous les films. Dans l'ordre.",
+ "Le vin, c'est comme le rock : mieux quand c'est pas trafiqué.",
+ "Un verre d'eau ? T'es sûr ? Bon, d'accord, un petit.",
+ "Je dors pas, je recharge ma batterie.",
+ "Pas de stress, j'ai une côte de bœuf dans le cœur.",
+ "L'Auvergne, c'est pas des montagnes. C'est des volcans qui se reposent."
 ];
+const OQ={
+ bleach:[
+  "S'inquiéter pour la vie d'un guerrier sur le champ de bataille, c'est l'insulter.",
+  "La seule personne que j'ai toujours voulu dépasser, c'est vous, Capitaine Kuchiki !",
+  "Ichigoooooo",
+  "Bankai !"],
+ captain:[
+  "Aucune idée personnelle de la justice ne peut passer avant la justice du monde...",
+  "Écoutez bien ! La victoire n'est pas la seule chose qui compte sur un champ de bataille !",
+  "Il n'y a qu'un seul Kenpachi par époque...",
+  "La peur naît des petites insécurités qui persistent dans nos cœurs.",
+  "Si tu manies ton sabre sans te soucier de ta propre vie, tu seras incapable de protéger quoi que ce soit.",
+  "L'admiration est le sentiment le plus éloigné de la compréhension.",
+  "Manier son sabre par seul devoir, c'est cela, être capitaine.",
+  "Combien de fois dois-je te le dire ? Ce n'est pas « Ariane-Chan ». C'est « Capitaine Ariane » !"],
+ naruto:[
+  "Je n'abandonne jamais.",
+  "Ceux qui enfreignent les règles sont des déchets, mais ceux qui abandonnent leurs camarades sont pires que des déchets !",
+  "Dattebayooooo",
+  "Rasengan !",
+  "Ramen ?"],
+ akatsuki:[
+  "Ce monde connaîtra la douleur...",
+  "Mettre un terme à ces guerres absurdes qui déchirent le Monde. N'est-ce pas l'oeuvre d'un Dieu ?",
+  "Le village a bien sa part d'ombre et ses contradictions, mais je reste Ariane de Konoha.",
+  "Fuis comme un lâche ! Accroche-toi à la vie par tous les moyens. Et ne reviens devant moi que le jour où tu auras le même regard.",
+  "S'il n'y a pas de ténèbres, il suffit d'en créer...",
+  "Si tu baisses ta garde... tu es mort.",
+  "Heh... Personne n'est immortel."],
+ hokage:[
+  "Je rêve d'un temps où tous les shinobi coopéreront...",
+  "C'est réglé : j'ai vraiment trouvé un plus grand idiot que mon frère.",
+  "Quand les feuilles de l'arbre danseront, on trouvera des flammes.",
+  "Ceux qui enfreignent les règles sont des déchets, mais ceux qui abandonnent leurs camarades sont pires que des déchets."],
+ onepiece:[
+  "Je serai la reine des Pirates !",
+  "Shishishi !",
+  "Niku !",
+  "Gomu Gomu noooooooo Pistol !",
+  "Nakama !"],
+ mushu:[
+  "Déshonneur sur toi ! Déshonneur sur ta vache !",
+  "Couchée la noiraude !",
+  "T'as vu ces Huns ? Ils poussent de partout, comme des pâquerettes !",
+  "Et toi t'es quoi... une chèvre ?",
+  "Ça c'est ce que j'appelle un poulet mongol !",
+  "Mon petit bébé a tellement grandi... qu'il a sauvé la Chine !",
+  "Je peux voir clair à travers ton armure !"],
+ zelda:[
+  "...",
+  "Zelda, c'est toi ?",
+  "Shaaaaak !",
+  "Zioup !"]
+};
 const DEF=()=>({g:{faim:80,nrj:80,hum:80,apero:60},t:Date.now(),last:Date.now(),outfit:'base',unl:['base','xmas','moto'],days:{},sick:0,sleep:false,best:0,notif:true,snd:true,off:0,news:[],fresh:[],hatched:false});
 let G;try{G=Object.assign(DEF(),JSON.parse(localStorage.getItem(KEY)||'null')||{});}catch(e){G=DEF();}
 const NOW=()=>Date.now()+G.off;
@@ -670,10 +729,12 @@ const renderG=()=>{
 const toast=(t,ms=2200)=>{const d=document.createElement('div');d.className='toast';d.textContent=t;$('dev').appendChild(d);setTimeout(()=>d.remove(),ms);};
 let bubT;
 const say=(t,ms=4200)=>{SND.voice(t);const b=$('bub');b.textContent=t;b.classList.remove('hide');clearTimeout(bubT);bubT=setTimeout(()=>b.classList.add('hide'),ms);};
+const lastQ=[];
 const quote=()=>{
- const u=UNIV[G.outfit];let pool=QUOTES;
- if(u&&Math.random()<.6){const p=QUOTES.filter(q=>q[1]===u);if(p.length)pool=p;}
- return pool[Math.floor(Math.random()*pool.length)][0];
+ const o=OQ[G.outfit];
+ const pool=o&&Math.random()<.5?o:QUOTES;
+ let c=pool.filter(q=>!lastQ.includes(q));if(!c.length)c=pool;
+ const q=c[Math.floor(Math.random()*c.length)];lastQ.push(q);if(lastQ.length>6)lastQ.shift();return q;
 };
 // ---------- menus ----------
 const item=(k,n,e,cls='')=>`<button class="it ${cls}" data-a="${k}">${F[k]||''}${n}${e?`<em>${e}</em>`:''}</button>`;
