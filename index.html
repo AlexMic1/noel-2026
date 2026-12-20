@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2a1a12">
-<title>Arianegotchi</title>
+<title>Ariane</title>
 <meta name="claude:search" content="Mini jeu de compagnon virtuel chibi en temps réel : quatre jauges, repas, apéro, activités animées, garde-robe à débloquer.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Arianegotchi">
+<meta name="apple-mobile-web-app-title" content="Ariane">
 <style>@font-face{font-family:'Rubik';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/rubik.woff2) format('woff2')}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#0f3d2e,#0a2a20);--ink:#fff8ec;--soft:light-dark(#cfe3d6,#b9d2c3)}
@@ -944,6 +944,7 @@ const EGG=`<svg class="egg" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/
 <path class="ck ck2" d="M106 58 L126 66 L134 84 M92 44 L72 52" stroke="#2a1a12" stroke-width="4" fill="none"/>
 <path class="ck ck3" d="M96 82 L80 96 L60 92 M134 84 L152 100" stroke="#2a1a12" stroke-width="4" fill="none"/>
 </svg>`;
+window.EGG=EGG;
 function hatch(){
  busy=true;$('dev').classList.add('away');
  const h=document.createElement('div');h.id='hatch';h.className='intro';
