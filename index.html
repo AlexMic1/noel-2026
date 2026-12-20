@@ -390,7 +390,7 @@ const CARE=['bleach','naruto','zelda','mushu'];
 const MOTO_REC=[['captain',1500],['akatsuki',3000],['hokage',5000],['onepiece',6000]];
 const ALL=['base','xmas','moto','bleach','captain','naruto','akatsuki','hokage','zelda','mushu','onepiece'];
 const NAMES={base:'Ariane au quotidien',xmas:'Pull de Noël',moto:'Ariane Rider',bleach:'Shinigami',captain:'Capitaine du Goteï 13',naruto:'Naruto',akatsuki:'Akatsuki',hokage:'Hokage',zelda:'Link',mushu:'Mushu',onepiece:'Luffy'};
-// Répliques : générales (toutes tenues) + répliques d'Alex par tenue (seulement quand la tenue est portée).
+// Répliques : générales (quotidien, Noël, Rider) ; en cosplay, seulement les répliques d'Alex de la tenue.
 const QUOTES=[
  "On n'est pas venus ici déguisés en feuilles de choux pour se faire bouffer le cul par des lapins !",
  "J'ai faim. Ce n'est pas une question, c'est un constat.",
@@ -732,7 +732,7 @@ const say=(t,ms=4200)=>{SND.voice(t);const b=$('bub');b.textContent=t;b.classLis
 const lastQ=[];
 const quote=()=>{
  const o=OQ[G.outfit];
- const pool=o&&Math.random()<.5?o:QUOTES;
+ const pool=o||QUOTES;
  let c=pool.filter(q=>!lastQ.includes(q));if(!c.length)c=pool;
  const q=c[Math.floor(Math.random()*c.length)];lastQ.push(q);if(lastQ.length>6)lastQ.shift();return q;
 };
