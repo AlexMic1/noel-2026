@@ -765,7 +765,7 @@ async function play(k){
 }
 function countAction(){const d=day(NOW());G.days[d]=(G.days[d]||0)+1;checkUnlocks();}
 function checkUnlocks(){
- const earned=Math.floor(careDays()/2);
+ const earned=careDays();
  CARE.slice(0,earned).forEach(k=>{if(!G.unl.includes(k)){G.unl.push(k);G.news.push(k);G.fresh.push(k);}});
  MOTO_REC.forEach(([k,p])=>{if(G.best>=p&&!G.unl.includes(k)){G.unl.push(k);G.news.push(k);G.fresh.push(k);}});
 }
@@ -796,7 +796,7 @@ async function act(a){
  if(busy)return;
  tickNow();
  const [k,arg]=a.split(':');
- if(k==='lock'){const i=CARE.indexOf(arg);if(i>=0){const need=(i+1)*2-careDays();toast(`Encore ${need} jour${need>1?'s':''} de soin pour la découvrir`);}else{const r=MOTO_REC.find(x=>x[0]===arg);toast(`Fais ${r[1]} points au mini-jeu moto`);}return;}
+ if(k==='lock'){const i=CARE.indexOf(arg);if(i>=0){const need=(i+1)-careDays();toast(`Encore ${need} jour${need>1?'s':''} de soin pour la découvrir`);}else{const r=MOTO_REC.find(x=>x[0]===arg);toast(`Fais ${r[1]} points au mini-jeu moto`);}return;}
  if(k==='open'){reveal(arg);return;}
  if(k==='notif'){G.notif=!G.notif;save();openMenu('set');return;}
  if(k==='moto'){closeMenu();startMoto();return;}
@@ -1072,7 +1072,7 @@ let tt=0;if(TESTOK)document.querySelector('.ttl').addEventListener('click',()=>{
 if(TESTOK&&location.hash.includes('test'))testPanel();
 function testPanel(){
  const d=document.createElement('div');d.id='dbg';
- d.innerHTML='<b>Mode test</b>'+[['Avancer de 1 h','Les jauges baissent'],['Avancer de 6 h','Elle boude ou a faim'],['Avancer de 13 h','Retour de balade à moto'],['Ajouter un jour de soin','2 jours = 1 cosplay'],['Record moto 2000 pts','Débloque 4 cosplays'],['Tout remettre à zéro','Efface la partie'],['Fermer','Cache ce panneau'],['Tout débloquer','Les 11 tenues, sans surprise']].map(([t,h],i)=>`<button data-i="${i}">${t}<small>${h}</small></button>`).join('');
+ d.innerHTML='<b>Mode test</b>'+[['Avancer de 1 h','Les jauges baissent'],['Avancer de 6 h','Elle boude ou a faim'],['Avancer de 13 h','Retour de balade à moto'],['Ajouter un jour de soin','1 jour = 1 cosplay'],['Record moto 2000 pts','Débloque 4 cosplays'],['Tout remettre à zéro','Efface la partie'],['Fermer','Cache ce panneau'],['Tout débloquer','Les 11 tenues, sans surprise']].map(([t,h],i)=>`<button data-i="${i}">${t}<small>${h}</small></button>`).join('');
  $('dev').appendChild(d);
  d.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const i=+bt.dataset.i;if(i===6){d.remove();tt=0;return;}
   if(i<3){G.off+=[1,6,13][i]*H;save();boot();}
