@@ -471,6 +471,7 @@ const OQ={
 };
 const DEF=()=>({g:{faim:80,nrj:80,hum:80,apero:60},t:Date.now(),last:Date.now(),outfit:'base',unl:['base','xmas','moto'],days:{},sick:0,sleep:false,best:0,notif:true,snd:true,off:0,news:[],fresh:[],hatched:false});
 let G;try{G=Object.assign(DEF(),JSON.parse(localStorage.getItem(KEY)||'null')||{});}catch(e){G=DEF();}
+if(G.hatched&&!G.born)G.born=Date.now()+G.off;
 const NOW=()=>Date.now()+G.off;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}};
 const isNight=ts=>{const h=new Date(ts).getHours();return h>=23||h<8;};
@@ -739,12 +740,14 @@ const quote=()=>{
 // ---------- menus ----------
 const item=(k,n,e,cls='')=>`<button class="it ${cls}" data-a="${k}">${F[k]||''}${n}${e?`<em>${e}</em>`:''}</button>`;
 const FOODS=[['tartiflette','Tartiflette',40],['cote','Côte de bœuf',40],['gateau','Gâteau au yaourt',40],['ramen','Ramen',40],['burger','Burger',40],['truffade','Truffade',50]];
-const careDays=()=>Object.values(G.days).filter(n=>n>=3).length;
+const STEP=12*H;
+const careDays=()=>G.born?Math.floor((NOW()-G.born)/STEP):0;
+const nextIn=i=>{const ms=G.born+(i+1)*STEP-NOW();const h=Math.max(1,Math.ceil(ms/H));return h>=24?`${Math.floor(h/24)} j ${h%24} h`:`${h} h`;};
 const MENUS={
  eat:()=>`<h3>Manger</h3><small>Ses plats préférés.</small><div class="items">${FOODS.map(([k,n,v])=>item('eat:'+k,n,`+${v} Faim`,'star').replace(F['eat:'+k]||'',F[k])).join('')}</div>`,
  apero:()=>`<h3>Apéro</h3><small>L'idéal : la jauge pleine moins un cran. Pas plus.</small><div class="items">${item('nature','Vin nature','+1 cran · +10 Humeur')}${item('indus','Vin pas nature','+1 cran')}${item('eau','Verre d\'eau','Remet les idées en place · −1 cran si plein')}</div>`,
  act:()=>`<h3>Activités</h3><small>Le sport et le dodo donnent de l'énergie, la musique et les écrans de l'humeur.</small><div class="items">${item('sport','Sport','+30 Énergie')}${item('dodo','Dodo','Énergie pleine')}${item('rock','Rock','+30 Humeur')}${item('film','Séance film / anime','+30 Humeur')}</div>`,
- wr:()=>{const cd=careDays();return `<h3>Garde-robe</h3><small>Jours de soin : ${cd} · Record moto : ${G.best} pts</small><div class="items wr">${ALL.map(k=>G.fresh.includes(k)?`<button class="it gift" data-a="open:${k}">${GIFT}<em>Nouveau !</em></button>`:G.unl.includes(k)?`<button class="it${G.outfit===k?' cur':''}" data-a="wear:${k}">${ariane({outfit:k,vb:'20 20 160 170'})}</button>`:`<button class="it q" data-a="lock:${k}"><span>?</span></button>`).join('')}</div>`;},
+ wr:()=>{const cd=careDays();return `<h3>Garde-robe</h3><small>${(()=>{const i=CARE.findIndex(k=>!G.unl.includes(k));return i<0?'Toutes les tenues du quotidien sont là':'Prochaine tenue dans '+nextIn(i);})()} · Record moto : ${G.best} pts</small><div class="items wr">${ALL.map(k=>G.fresh.includes(k)?`<button class="it gift" data-a="open:${k}">${GIFT}<em>Nouveau !</em></button>`:G.unl.includes(k)?`<button class="it${G.outfit===k?' cur':''}" data-a="wear:${k}">${ariane({outfit:k,vb:'20 20 160 170'})}</button>`:`<button class="it q" data-a="lock:${k}"><span>?</span></button>`).join('')}</div>`;},
  set:()=>`<h3>Réglages</h3><div class="row">Notifications<span class="sw${G.notif?' on':''}" data-a="notif"></span></div><small style="margin-top:8px">Jamais la nuit (23 h à 8 h). Elles arrivent avec une prochaine mise à jour.</small>`
 };
 // food items use F[key]; fix icons
@@ -796,7 +799,7 @@ async function act(a){
  if(busy)return;
  tickNow();
  const [k,arg]=a.split(':');
- if(k==='lock'){const i=CARE.indexOf(arg);if(i>=0){const need=(i+1)-careDays();toast(`Encore ${need} jour${need>1?'s':''} de soin pour la découvrir`);}else{const r=MOTO_REC.find(x=>x[0]===arg);toast(`Fais ${r[1]} points au mini-jeu moto`);}return;}
+ if(k==='lock'){const i=CARE.indexOf(arg);if(i>=0){toast(`Elle arrive dans ${nextIn(i)}`);}else{const r=MOTO_REC.find(x=>x[0]===arg);toast(`Fais ${r[1]} points au mini-jeu moto`);}return;}
  if(k==='open'){reveal(arg);return;}
  if(k==='notif'){G.notif=!G.notif;save();openMenu('set');return;}
  if(k==='moto'){closeMenu();startMoto();return;}
@@ -1039,7 +1042,7 @@ function hatchEgg(h){
   h.querySelector('.hint').textContent='';
   await wait(420);SND.play('hatch');
   await egg.animate([{transform:'scale(1)',opacity:1,filter:'brightness(1)'},{transform:'scale(1.25)',opacity:0,filter:'brightness(3)'}],{duration:450,fill:'forwards'}).finished;
-  const now=NOW();G.hatched=true;G.t=now;G.last=now;save();
+  const now=NOW();G.hatched=true;G.born=now;G.t=now;G.last=now;save();
   $('dev').classList.remove('away');draw({eyes:'happy',mouth:'grin'});
   h.style.opacity='0';
   fx('<span style="font-size:34px">POUF !</span>',80,150,'pop');
@@ -1060,7 +1063,7 @@ function boot(){
 }
 boot();badge();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
-setInterval(()=>{if(!busy){tickNow();renderG();draw();}},30e3);
+setInterval(()=>{if(!busy){tickNow();checkUnlocks();save();badge();renderG();draw();showNews();}},30e3);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')SND.pauseMusic();else SND.resumeMusic();if(document.visibilityState==='visible'&&!busy)boot();});
 setTimeout(function q(){if(!busy&&!G.sleep&&!openM)say(quote());setTimeout(q,45e3+Math.random()*30e3);},20e3);
 (async function blink(){for(;;){await wait(2600+Math.random()*2400);if(!busy&&!G.sick&&!G.sleep){draw({eyes:'closed'});await wait(140);if(!busy)draw();}}})();
@@ -1072,11 +1075,11 @@ let tt=0;if(TESTOK)document.querySelector('.ttl').addEventListener('click',()=>{
 if(TESTOK&&location.hash.includes('test'))testPanel();
 function testPanel(){
  const d=document.createElement('div');d.id='dbg';
- d.innerHTML='<b>Mode test</b>'+[['Avancer de 1 h','Les jauges baissent'],['Avancer de 6 h','Elle boude ou a faim'],['Avancer de 13 h','Retour de balade à moto'],['Ajouter un jour de soin','1 jour = 1 cosplay'],['Record moto 2000 pts','Débloque 4 cosplays'],['Tout remettre à zéro','Efface la partie'],['Fermer','Cache ce panneau'],['Tout débloquer','Les 11 tenues, sans surprise']].map(([t,h],i)=>`<button data-i="${i}">${t}<small>${h}</small></button>`).join('');
+ d.innerHTML='<b>Mode test</b>'+[['Avancer de 1 h','Les jauges baissent'],['Avancer de 6 h','Elle boude ou a faim'],['Avancer de 13 h','Retour de balade à moto'],['Avancer de 12 h','12 h = 1 cosplay'],['Record moto 2000 pts','Débloque 4 cosplays'],['Tout remettre à zéro','Efface la partie'],['Fermer','Cache ce panneau'],['Tout débloquer','Les 11 tenues, sans surprise']].map(([t,h],i)=>`<button data-i="${i}">${t}<small>${h}</small></button>`).join('');
  $('dev').appendChild(d);
  d.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const i=+bt.dataset.i;if(i===6){d.remove();tt=0;return;}
   if(i<3){G.off+=[1,6,13][i]*H;save();boot();}
-  if(i===3){G.off+=24*H;const dd=day(NOW());G.days[dd]=3;G.last=NOW();checkUnlocks();save();boot();}
+  if(i===3){G.off+=12*H;G.last=NOW();checkUnlocks();save();boot();}
   if(i===4){G.best=2000;checkUnlocks();save();showNews();}
   if(i===5){localStorage.removeItem(KEY);location.reload();}
   if(i===7){G.unl=ALL.slice();G.fresh=[];G.news=[];save();badge();toast('Toutes les tenues sont débloquées');}
