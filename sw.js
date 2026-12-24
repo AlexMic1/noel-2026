@@ -1,5 +1,5 @@
 // Hors connexion : réseau d'abord pour la page (mises à jour immédiates), cache si pas de réseau.
-const CACHE='arianegotchi-v8';
+const CACHE='arianegotchi-v9';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./fonts/rubik.woff2',
   ...['bleach','captain','naruto','akatsuki','hokage','zelda','mushu','onepiece'].map(k=>`./decor/${k}.webp`)];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()));});
